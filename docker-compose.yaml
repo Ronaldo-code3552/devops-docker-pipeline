@@ -1,0 +1,13 @@
+services:
+  express-app:
+    image: ronaldoflores3552/express-app:latest
+    ports:
+      - 8080:8080
+    restart: unless-stopped
+  watchtower:
+    image: nickfedor/watchtower
+    environment:
+      - WATCHTOWER_POLL_INTERVAL=60
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    container_name: watchtower
